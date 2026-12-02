@@ -1,0 +1,27 @@
+name: Check Kiro skills copy
+
+# Kiro reads skills only from inside the power's folder, so kiro/skills/ holds a copy of skills/.
+# The release sync writes both folders in one commit.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Compares mode and content of every file, so a copy that drops the executable bit fails too.
+      - name: Check kiro/skills/ matches skills/
+        run: |
+          if ! diff <(git ls-files -s skills | sed 's|\tskills/|\t|') \
+                    <(git ls-files -s kiro/skills | sed 's|\tkiro/skills/|\t|'); then
+            echo "::error::kiro/skills/ differs from skills/. Both folders come from the release sync; open an issue instead of changing either."
+            exit 1
+          fi

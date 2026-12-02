@@ -2,7 +2,7 @@
 
 ## Skills are read-only
 
-The skills under `skills/` are maintained in the Bluebox source and copied to this repository on every Bluebox release. Each copy replaces `skills/` entirely, so **pull requests that change files under `skills/` are not accepted**: the change would be lost on the next release.
+The skills under `skills/` are maintained in the Bluebox source and copied to this repository on every Bluebox release. Each copy replaces `skills/` entirely, so **pull requests that change files under `skills/` are not accepted**: the change would be lost on the next release. The same goes for `kiro/skills/`, a copy of `skills/` for the Kiro power.
 
 To suggest a change to a skill, please [open an issue](https://github.com/bluebox-hq/skills/issues/new) instead. The Bluebox team picks it up and makes the change at the source.
 
@@ -13,6 +13,8 @@ Everything outside `skills/` lives only in this repository and welcomes pull req
 ## Plugin changes need a new version
 
 Claude Code updates an installed plugin only when `version` in `.claude-plugin/plugin.json` changes. A pull request that changes `.claude-plugin/`, `hooks/`, `assets/` or `.mcp.json` must also change `version`; a CI check enforces this. Add build metadata to the version on `main`, for example `0.1526.0` becomes `0.1526.0+1`, then `0.1526.0+2`. A `-1` suffix would be a semver pre-release, which sorts below `0.1526.0`. A release number would collide with a later Bluebox release, which sets `version` to its own release number.
+
+Kiro needs no version change: **Check for updates** in Kiro reads the power from this repository again, so `version` in `kiro/plugin.json` stays `1.0.0`.
 
 ## Claude Code hooks
 

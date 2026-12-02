@@ -38,7 +38,7 @@ Name one or more skills after `--skill` to install only those; `bluebox-otel-ins
 
 ## Plugins
 
-Claude Code, Codex, the ChatGPT desktop app, Cursor, Devin, Google Antigravity and Kiro can install Bluebox as one plugin instead. The plugin also connects your agent to the [Bluebox MCP server](https://docs.bluebox.ai/mcp-server). In Kiro, the plugin is a power with the MCP server only; see [Kiro](#kiro). You sign in to Bluebox in your browser the first time the agent connects, so you don't need an access token.
+Claude Code, Codex, the ChatGPT desktop app, Cursor, Devin, Google Antigravity and Kiro can install Bluebox as one plugin instead. The plugin also connects your agent to the [Bluebox MCP server](https://docs.bluebox.ai/mcp-server). In Kiro, the plugin is a power; see [Kiro](#kiro). You sign in to Bluebox in your browser the first time the agent connects, so you don't need an access token.
 
 Install the skills with one tool only. If you use the plugin, don't also install the skills with `npx skills` or `bluebox setup`, or your agent loads each skill twice.
 
@@ -121,7 +121,11 @@ Antigravity opens the Bluebox sign-in when it first connects to the `bluebox` MC
 
 ### Kiro
 
-Kiro installs Bluebox as a power: the MCP server plus a guide for the agent ([POWER.md](POWER.md)). Open the **Powers** panel, select **Add Custom Power**, choose **Import power from GitHub** and enter `https://github.com/bluebox-hq/skills`. Kiro opens the Bluebox sign-in when it first connects. The power doesn't include the skills. To add them, run `npx skills add bluebox-hq/skills --skill '*' --agent kiro-cli`.
+Kiro installs Bluebox as a power from the [kiro/](kiro/) folder: the MCP server, the skills and a guide for the agent ([INSTRUCTIONS.md](kiro/dev.kiro/INSTRUCTIONS.md)). Open the **Powers** panel, select **Add Custom Power**, choose **Import power from a repository URL** (**Import power from GitHub** before Kiro IDE 1.4.236) and enter `https://github.com/bluebox-hq/skills/tree/main/kiro`. Kiro opens the Bluebox sign-in when it first connects.
+
+If you installed the power from `https://github.com/bluebox-hq/skills` before, remove it and install it again from the `kiro` folder.
+
+The power brings the skills with it. If you added them with `npx skills add bluebox-hq/skills --agent kiro-cli` before, remove those copies first, as in [Update and remove](#update-and-remove), so Kiro doesn't load each skill twice.
 
 ## Update and remove
 
@@ -137,6 +141,12 @@ npx skills remove bluebox-investigation-context bluebox-otel-instrumentation blu
 ```
 
 Name the skills instead of using `--all`, which removes every skill in your agents' skills folders, not only these.
+
+## Support and privacy
+
+- Help: <https://docs.bluebox.ai/getting-help>
+- Privacy policy: <https://bluebox.ai/privacy>
+- Terms of service: <https://bluebox.ai/terms>
 
 ## License
 

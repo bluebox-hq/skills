@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bluebox",
+  "version": "1.0.0",
+  "description": "Ask Bluebox, the observability agent for AI-native development, about live service health, errors, latency, dependencies and investigation root causes before you change or ship code",
+  "author": {
+    "name": "Bluebox",
+    "url": "https://bluebox.ai"
+  },
+  "homepage": "https://bluebox.ai",
+  "repository": "https://github.com/bluebox-hq/skills",
+  "license": "Apache-2.0",
+  "keywords": ["bluebox", "bluebox ask", "bluebox investigation", "production context", "error rate", "p95 latency", "who calls this service", "root cause"]
+}
