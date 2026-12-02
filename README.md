@@ -2,7 +2,7 @@
 
 Agent skills that connect your coding agent to [Bluebox](https://bluebox.ai), the observability agent for AI-native development. With them, your agent checks production before it plans a change, picks up a Bluebox investigation's root cause, and adds OpenTelemetry to your services.
 
-The skills work with Claude Code, Cursor, GitHub Copilot, Codex, OpenCode, Windsurf, Kiro, and other agents that read the [Agent Skills](https://agentskills.io) format.
+The skills work with Claude Code, Grok Build, GitHub Copilot, Codex, OpenCode, Windsurf, Kiro, and other agents that read the [Agent Skills](https://agentskills.io) format.
 
 ## Skills
 
@@ -36,9 +36,11 @@ npx skills add bluebox-hq/skills --skill '*' --agent claude-code cursor
 
 Name one or more skills after `--skill` to install only those; `bluebox-otel-instrumentation-guided` needs `bluebox-otel-instrumentation` too. Add `-g` to install for your user instead of the current project. Prefer `--agent` over `--all`: `--all` installs for every agent `skills` supports and adds a skills folder for each to your project.
 
+For Grok Build, `--agent cursor` installs for the desktop app. A project install always puts the skills in `.agents/skills`, which the desktop app and the terminal UI both read. The **Grok Build** entry in the `npx skills` picker (`--agent grok`) adds `.grok/skills`, which only the terminal UI reads.
+
 ## Plugins
 
-Claude Code, Codex, the ChatGPT desktop app, Cursor, Devin, Google Antigravity and Kiro can install Bluebox as one plugin instead. The plugin also connects your agent to the [Bluebox MCP server](https://docs.bluebox.ai/mcp-server). In Kiro, the plugin is a power with the MCP server only; see [Kiro](#kiro). You sign in to Bluebox in your browser the first time the agent connects, so you don't need an access token.
+Claude Code, Codex, the ChatGPT desktop app, Grok Build, Devin, Google Antigravity and Kiro can install Bluebox as one plugin instead. The plugin also connects your agent to the [Bluebox MCP server](https://docs.bluebox.ai/mcp-server). In Kiro, the plugin is a power with the MCP server only; see [Kiro](#kiro). You sign in to Bluebox in your browser the first time the agent connects, so you don't need an access token.
 
 Install the skills with one tool only. If you use the plugin, don't also install the skills with `npx skills` or `bluebox setup`, or your agent loads each skill twice.
 
@@ -87,9 +89,11 @@ Codex opens the Bluebox sign-in when you install the plugin. If you skip it, run
 - **ChatGPT desktop app (Work mode):** add the marketplace with `codex plugin marketplace add bluebox-hq/skills`, restart the app, then install **Bluebox** from the `Bluebox` source in the Plugins Directory.
 - **ChatGPT web and mobile:** install Bluebox from the ChatGPT plugin directory once it's listed. Until then, add only the MCP server: open [ChatGPT Plugins](https://chatgpt.com/plugins), select **+** → **Add custom MCP server**, enter `https://app.bluebox.ai/v1/mcp` with OAuth, and select **Create as a plugin**. Your workspace policies decide whether custom MCP servers are allowed.
 
-### Cursor
+<a id="cursor"></a>
 
-1. In Cursor, open **Customize** → **Plugins**, select **+ Add** → **From GitHub Repository**, enter `https://github.com/bluebox-hq/skills` and select **Import**.
+### Grok Build
+
+1. In the Grok Build desktop app, open **Customize** → **Plugins**, select **+ Add** → **From GitHub Repository**, enter `https://github.com/bluebox-hq/skills`, keep the **User** scope and select **Import**.
 2. Find **Bluebox** under the **Personal** marketplaces and select **Add**.
 3. Under **MCPs**, select **Sign In** next to `bluebox` and log in to Bluebox.
 
@@ -101,7 +105,7 @@ To install without a marketplace, clone this repository into your local plugins 
 git clone https://github.com/bluebox-hq/skills.git ~/.cursor/plugins/local/bluebox
 ```
 
-Clone it there directly. Cursor rejects a symlink in `~/.cursor/plugins/local` that points outside that folder. Reload Cursor, then sign in to the `bluebox` MCP server in Cursor's MCP settings. To update the clone, run `git pull`.
+Clone it there directly. Grok Build rejects a symlink in `~/.cursor/plugins/local` that points outside that folder. Reload Grok Build, then sign in to the `bluebox` MCP server in its MCP settings. To update the clone, run `git pull`.
 
 ### Devin
 
