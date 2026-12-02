@@ -36,7 +36,7 @@ npx skills add bluebox-hq/skills --skill '*' --agent claude-code cursor
 
 Name one or more skills after `--skill` to install only those; `bluebox-otel-instrumentation-guided` needs `bluebox-otel-instrumentation` too. Add `-g` to install for your user instead of the current project. Prefer `--agent` over `--all`: `--all` installs for every agent `skills` supports and adds a skills folder for each to your project.
 
-For Grok Build, `--agent cursor` installs for the desktop app. A project install always puts the skills in `.agents/skills`, which the desktop app and the terminal UI both read. The **Grok Build** entry in the `npx skills` picker (`--agent grok`) adds `.grok/skills`, which only the terminal UI reads.
+For Grok Build, `--agent cursor` installs for the desktop app. A project install always puts the skills in `.agents/skills`, which the desktop app and the terminal UI both read. The **Grok Build** entry in the `npx skills` picker (`--agent grok`) adds `.grok/skills`, which only the terminal UI reads, so a project install doesn't need it.
 
 ## Plugins
 
