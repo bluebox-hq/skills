@@ -107,6 +107,14 @@ git clone https://github.com/bluebox-hq/skills.git ~/.cursor/plugins/local/blueb
 
 Clone it there directly. Grok Build rejects a symlink in `~/.cursor/plugins/local` that points outside that folder. Reload Grok Build, then sign in to the `bluebox` MCP server in its MCP settings. To update the clone, run `git pull`.
 
+To install the plugin in the Grok Build terminal UI, run:
+
+```bash
+grok plugin install bluebox-hq/skills --trust
+```
+
+This installs the skills and the `bluebox` MCP server. To sign in, run `/mcps` in the terminal UI, select `bluebox` and sign in to Bluebox in your browser. The plugin's hooks don't run in the terminal UI.
+
 ### Devin
 
 ```bash
