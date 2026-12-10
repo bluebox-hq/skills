@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://bluebox.ai/?utm_source=github&utm_medium=repo_readme&utm_content=skills">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bluebox-hq/.github/main/profile/assets/hero-dark.png">
-      <img src="https://raw.githubusercontent.com/bluebox-hq/.github/main/profile/assets/hero-dark.png" width="220" alt="Bluebox">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bluebox-hq/.github/main/profile/assets/hero-dark.png">
+    <img src="https://raw.githubusercontent.com/bluebox-hq/.github/main/profile/assets/hero-light.png" width="800" alt="The Bluebox wordmark and the headline “Scale your software factory. Trust what ships.” beside a card in which a coding agent’s Plan, Code, Test steps exchange context and pull requests with Bluebox’s Brief, Check, Fix.">
     </picture>
   </a>
 </p>
@@ -29,13 +29,13 @@ The skills work with Claude Code, Grok Build, GitHub Copilot, Codex, OpenCode, W
 
 ## Skills
 
-| Skill | What it does |
-|---|---|
-| [bluebox-overview](skills/bluebox-overview/SKILL.md) | Explains Bluebox to your agent and which Bluebox skill fits a request. |
-| [bluebox-production-query](skills/bluebox-production-query/SKILL.md) | Gets production context (error rates, latency, callers, active problems) before your agent designs or ships a change. |
-| [bluebox-investigation-context](skills/bluebox-investigation-context/SKILL.md) | Loads the root cause and evidence of the Bluebox investigation that filed a GitHub issue, so your agent builds the fix on it. |
-| [bluebox-otel-instrumentation](skills/bluebox-otel-instrumentation/SKILL.md) | Adds OpenTelemetry to a service or repository and sends its telemetry to Bluebox. |
-| [bluebox-otel-instrumentation-guided](skills/bluebox-otel-instrumentation-guided/SKILL.md) | The same instrumentation as a step-by-step flow. Install it together with `bluebox-otel-instrumentation`. |
+| Skill                                                                                      | What it does                                                                                                                  |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| [bluebox-overview](skills/bluebox-overview/SKILL.md)                                       | Explains Bluebox to your agent and which Bluebox skill fits a request.                                                        |
+| [bluebox-production-query](skills/bluebox-production-query/SKILL.md)                       | Gets production context (error rates, latency, callers, active problems) before your agent designs or ships a change.         |
+| [bluebox-investigation-context](skills/bluebox-investigation-context/SKILL.md)             | Loads the root cause and evidence of the Bluebox investigation that filed a GitHub issue, so your agent builds the fix on it. |
+| [bluebox-otel-instrumentation](skills/bluebox-otel-instrumentation/SKILL.md)               | Adds OpenTelemetry to a service or repository and sends its telemetry to Bluebox.                                             |
+| [bluebox-otel-instrumentation-guided](skills/bluebox-otel-instrumentation-guided/SKILL.md) | The same instrumentation as a step-by-step flow. Install it together with `bluebox-otel-instrumentation`.                     |
 
 ## Before you start
 
