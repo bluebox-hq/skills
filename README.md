@@ -1,6 +1,29 @@
-# Bluebox skills
+<p align="center">
+  <a href="https://bluebox.ai/?utm_source=github&utm_medium=repo_readme&utm_content=skills">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bluebox-hq/.github/main/assets/brand/wordmark-dark.png">
+      <img src="https://raw.githubusercontent.com/bluebox-hq/.github/main/assets/brand/wordmark-light.png" width="220" alt="Bluebox">
+    </picture>
+  </a>
+</p>
 
-Agent skills that connect your coding agent to [Bluebox](https://bluebox.ai), the observability agent for AI-native development. With them, your agent checks production before it plans a change, picks up a Bluebox investigation's root cause, and adds OpenTelemetry to your services.
+<h1 align="center">Bluebox skills</h1>
+
+<p align="center">Bluebox skills and plugins for coding agents.</p>
+
+<p align="center">
+  <a href="https://docs.bluebox.ai/?utm_source=github&utm_medium=repo_readme&utm_content=skills">Docs</a> ·
+  <a href="https://app.bluebox.ai/signup?utm_source=github&utm_medium=repo_readme&utm_content=skills">Get started</a> ·
+  <a href="https://discord.gg/yzNyBPvNVB">Discord</a> ·
+  <a href="https://github.com/bluebox-hq">All Bluebox repos</a>
+</p>
+
+<p align="center">
+  <a href="https://agentskills.io"><img alt="Agent Skills format" src="https://img.shields.io/badge/Agent_Skills-format-0051FF?style=flat-square"></a>
+  <a href="https://github.com/bluebox-hq/skills/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/bluebox-hq/skills?style=flat-square&color=5E6479"></a>
+</p>
+
+Agent skills that connect your coding agent to [Bluebox](https://bluebox.ai), production context for every coding agent. With them, your agent checks production before it plans a change, picks up a Bluebox investigation's root cause, and adds OpenTelemetry to your services.
 
 The skills work with Claude Code, Grok Build, GitHub Copilot, Codex, OpenCode, Windsurf, Kiro, and other agents that read the [Agent Skills](https://agentskills.io) format.
 
@@ -153,3 +176,19 @@ Name the skills instead of using `--all`, which removes every skill in your agen
 ## License
 
 [Apache-2.0](LICENSE)
+
+---
+
+<p align="center">
+  Part of <a href="https://bluebox.ai/?utm_source=github&utm_medium=repo_readme&utm_content=skills">Bluebox</a>, production context for every coding agent.
+</p>
+
+<p align="center">
+  <a href="https://github.com/bluebox-hq/.github/blob/main/SUPPORT.md">Support</a> ·
+  <a href="https://github.com/bluebox-hq/.github/blob/main/SECURITY.md">Security</a> ·
+  <a href="https://discord.gg/yzNyBPvNVB">Discord</a> ·
+  <a href="https://x.com/blueboxhq">X</a> ·
+  <a href="https://www.linkedin.com/company/blueboxhq/">LinkedIn</a>
+</p>
+
+<p align="center"><sub>© 2026 Dynatrace</sub></p>
