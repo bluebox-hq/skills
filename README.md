@@ -23,7 +23,7 @@
   <a href="https://github.com/bluebox-hq/skills/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/bluebox-hq/skills?style=flat-square&color=5E6479"></a>
 </p>
 
-Agent skills that connect your coding agent to [Bluebox](https://bluebox.ai), production context for every coding agent. With them, your agent checks production before it plans a change, picks up a Bluebox investigation's root cause, and adds OpenTelemetry to your services.
+Agent skills that connect your coding agent to [Bluebox](https://bluebox.ai). With them, your agent checks production before it plans a change, picks up a Bluebox investigation's root cause, and adds OpenTelemetry to your services.
 
 The skills work with Claude Code, Grok Build, GitHub Copilot, Codex, OpenCode, Windsurf, Kiro, and other agents that read the [Agent Skills](https://agentskills.io) format.
 
@@ -59,7 +59,7 @@ npx skills add bluebox-hq/skills --skill '*' --agent claude-code cursor
 
 Name one or more skills after `--skill` to install only those; `bluebox-otel-instrumentation-guided` needs `bluebox-otel-instrumentation` too. Add `-g` to install for your user instead of the current project. Prefer `--agent` over `--all`: `--all` installs for every agent `skills` supports and adds a skills folder for each to your project.
 
-For Grok Build, `--agent cursor` installs for the desktop app. A project install always puts the skills in `.agents/skills`, which the desktop app and the terminal UI both read. The **Grok Build** entry in the `npx skills` picker (`--agent grok`) adds `.grok/skills`, which only the terminal UI reads, so a project install doesn't need it.
+For Grok Build, use `--agent cursor`. A project install puts the skills in `.agents/skills`, which both the desktop app and the terminal UI read.
 
 ## Plugins
 
@@ -80,15 +80,7 @@ You don't need the `bluebox` CLI. Once the marketplace is added, `/plugin instal
 
 To sign in, run `/mcp` in Claude Code, select `plugin:bluebox:bluebox` and log in to Bluebox. To get updates, turn on auto-update for the `bluebox` marketplace under `/plugin` → **Marketplaces**, or run `claude plugin update bluebox@bluebox`.
 
-The plugin adds two hooks, in git repositories only. When a session starts, Claude gets a note on how to find the repository's services in Bluebox, plus a warning if Bluebox is installed twice. When a prompt looks like planning, debugging, a review or a deploy, Claude gets a one-line hint to check production first, once per kind of hint per session. Each note stays under 300 tokens.
-
-To turn the hooks off and keep the skills and the MCP server, run `/plugin configure bluebox@bluebox` in Claude Code and turn off **Bluebox hooks**, or run this and restart Claude Code:
-
-```bash
-echo '{"hooks_enabled":"false"}' | claude plugin configure bluebox@bluebox --values-stdin
-```
-
-If you have the `bluebox` CLI, `bluebox hooks disable` turns off the hooks for your user, including the ones `bluebox setup` adds.
+In git repositories, the plugin adds two hooks. At session start, Claude gets a note on finding the repository's services in Bluebox. When a prompt looks like planning, debugging, a review or a deploy, Claude gets a one-line hint to check production first. To turn the hooks off and keep the skills and the MCP server, run `/plugin configure bluebox@bluebox` and turn off **Bluebox hooks**.
 
 A headless run (`claude -p`) can't ask you to approve a tool. In CI, where nobody signed in to the plugin, the skills use the `bluebox` CLI, so allow its commands in the job:
 
@@ -112,8 +104,6 @@ Codex opens the Bluebox sign-in when you install the plugin. If you skip it, run
 - **ChatGPT desktop app (Work mode):** add the marketplace with `codex plugin marketplace add bluebox-hq/skills`, restart the app, then install **Bluebox** from the `Bluebox` source in the Plugins Directory.
 - **ChatGPT web and mobile:** install Bluebox from the ChatGPT plugin directory once it's listed. Until then, add only the MCP server: open [ChatGPT Plugins](https://chatgpt.com/plugins), select **+** → **Add custom MCP server**, enter `https://app.bluebox.ai/v1/mcp` with OAuth, and select **Create as a plugin**. Your workspace policies decide whether custom MCP servers are allowed.
 
-<a id="cursor"></a>
-
 ### Grok Build
 
 1. In the Grok Build desktop app, open **Customize** → **Plugins**, select **+ Add** → **From GitHub Repository**, enter `https://github.com/bluebox-hq/skills`, keep the **User** scope and select **Import**.
@@ -121,14 +111,6 @@ Codex opens the Bluebox sign-in when you install the plugin. If you skip it, run
 3. Under **MCPs**, select **Sign In** next to `bluebox` and log in to Bluebox.
 
 To remove the marketplace later, select **⋯** next to it on the **Personal** tab.
-
-To install without a marketplace, clone this repository into your local plugins folder instead:
-
-```bash
-git clone https://github.com/bluebox-hq/skills.git ~/.cursor/plugins/local/bluebox
-```
-
-Clone it there directly. Grok Build rejects a symlink in `~/.cursor/plugins/local` that points outside that folder. Reload Grok Build, then sign in to the `bluebox` MCP server in its MCP settings. To update the clone, run `git pull`.
 
 To install the plugin in the Grok Build terminal UI, run:
 
@@ -165,7 +147,7 @@ npx skills update
 npx skills remove bluebox-production-query
 ```
 
-Install each skill with one tool only. To switch to `bluebox setup`, first remove the copies you installed here (add `-g` for a user install), then run `bluebox setup`:
+To switch to `bluebox setup`, first remove the copies you installed here (add `-g` for a user install), then run `bluebox setup`:
 
 ```bash
 npx skills remove bluebox-investigation-context bluebox-otel-instrumentation bluebox-otel-instrumentation-guided bluebox-overview bluebox-production-query
@@ -175,7 +157,7 @@ Name the skills instead of using `--all`, which removes every skill in your agen
 
 ## License
 
-[Apache-2.0](LICENSE)
+Apache-2.0. See [LICENSE](LICENSE).
 
 ---
 
