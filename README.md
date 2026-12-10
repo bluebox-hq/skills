@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://bluebox.ai/?utm_source=github&utm_medium=repo_readme&utm_content=skills">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bluebox-hq/.github/main/assets/brand/wordmark-dark.png">
-      <img src="https://raw.githubusercontent.com/bluebox-hq/.github/main/assets/brand/wordmark-light.png" width="220" alt="Bluebox">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bluebox-hq/.github/main/profile/assets/hero-dark.png">
+      <img src="https://raw.githubusercontent.com/bluebox-hq/.github/main/profile/assets/hero-dark.png" width="220" alt="Bluebox">
     </picture>
   </a>
 </p>
