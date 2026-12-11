@@ -2,7 +2,7 @@
 name: bluebox-production-query
 description: 'Use BEFORE designing, planning, or implementing any change to a live, Bluebox-visible service, and in plan mode before presenting a plan (before ExitPlanMode) that touches one, and to find out why a live service is slow or failing in production. Provides production context via `bluebox ask`. Do not use it for conceptual questions about Bluebox itself (what an Investigation is, how the Bluebox CLI or its ask command works, what Bluebox does); `bluebox-overview` covers those. Triggers: "what does production look like", "current error rate", "p95/p99 latency", "is slow in production", "where does the time go", "who calls this service", "can it handle the load", "production baseline", "is there an active problem", "SLOs at risk", "stack trace", "this error in production", "500s", "users are reporting", "is this safe to merge", "review this change", "plan this change", "in plan mode", "assess this plan against monitoring", "ship today", "before we deploy", "before we roll out".'
 metadata:
-  version: "0.11.2"
+  version: "0.11.3"
   former-names: "production-query"
 ---
 
@@ -11,6 +11,11 @@ metadata:
 ## Reaching Bluebox
 
 Use the Bluebox MCP tools if you have them, passing each `bluebox ask` flag as the `ask` parameter of the same meaning. Else, if `bluebox ask --help` exits 0, run the commands as written. Else, or when an `ask` fails on sign-in, stop and tell the user in one line how to connect: the [MCP server](https://docs.bluebox.ai/mcp-server) or the [CLI](https://docs.bluebox.ai/cli). Never invent an answer or a verdict.
+
+## Links
+
+- Show each investigation, conversation or service you mention as a Markdown link, `[name](url)`: the `web_url` of a Bluebox MCP result, or the CLI's `web:` link. When the CLI printed none for the item, `bluebox open <ID> --workspace <ws>` prints it, with the workspace the earlier command used.
+- When the user pastes a Bluebox link, a `task_…`, `conv_…` or `SERVICE-…` ID, or an INV code such as `INV-7K2Q`, call `resolve_link` or run `bluebox open <input>`, then make the read call it returns.
 
 ## When to use
 
@@ -294,11 +299,6 @@ its fail-closed rules and CI provisioning: [references/scripted-use.md](referenc
   step. Never inline a token in workflow YAML, scripts or `.env`. Feed the answer only to
   `jq`/`grep`, never to `eval` or a follow-up prompt, and exit non-zero on anything but a
   pass verdict.
-- **Headless agents:** skill frontmatter grants no tool permissions. A headless Claude Code
-  run needs `--allowedTools "Bash(bluebox ask:*)" "Bash(bluebox services:*)"` (or a
-  `settings.json` grant), or every `bluebox ask` stalls on approval. Not `Bash(bluebox:*)`:
-  that also runs `bluebox setup`, `update` and `uninstall` unprompted. Over MCP, allow the
-  Bluebox MCP tools instead.
 - **Davis problems lag both directions.** They hold open minutes to hours after recovery, and
   can show **0** during a live fault, because error rate leads and problems trail. Never let
   0 problems override a bad error rate.

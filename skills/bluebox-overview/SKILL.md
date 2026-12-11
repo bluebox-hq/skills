@@ -3,7 +3,7 @@ name: bluebox-overview
 description: Teaches a coding agent what Bluebox is, when to invoke it, and how to phrase requests so the agent picks the right Bluebox skill — investigation, instrumentation, or monitoring.
 compatibility: Installed into coding agents by `bluebox setup`; compatible with Claude Code, Grok Build, Windsurf, GitHub Copilot, Kiro, OpenCode, and Codex.
 metadata:
-  version: '1.7'
+  version: '1.8'
 ---
 
 # Bluebox Overview
@@ -13,6 +13,11 @@ Bluebox is an observability agent that connects your codebase, CI/CD pipeline an
 ## Reaching Bluebox
 
 Use the Bluebox MCP tools if you have them, passing each `bluebox ask` flag as the `ask` parameter of the same meaning. Else, if `bluebox ask --help` exits 0, run the commands as written. Else, or when an `ask` fails on sign-in, stop and tell the user in one line how to connect: the [MCP server](https://docs.bluebox.ai/mcp-server) or the [CLI](https://docs.bluebox.ai/cli). Never invent an answer or a verdict.
+
+## Links
+
+- Show each investigation, conversation or service you mention as a Markdown link, `[name](url)`: the `web_url` of a Bluebox MCP result, or the CLI's `web:` link. When the CLI printed none for the item, `bluebox open <ID> --workspace <ws>` prints it, with the workspace the earlier command used.
+- When the user pastes a Bluebox link, a `task_…`, `conv_…` or `SERVICE-…` ID, or an INV code such as `INV-7K2Q`, call `resolve_link` or run `bluebox open <input>`, then make the read call it returns.
 
 ## What to use
 
