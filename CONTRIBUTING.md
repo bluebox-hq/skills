@@ -14,6 +14,8 @@ Everything outside `skills/` lives only in this repository and welcomes pull req
 
 Claude Code updates an installed plugin only when `version` in `.claude-plugin/plugin.json` changes. A pull request that changes `.claude-plugin/`, `hooks/`, `assets/` or `.mcp.json` must also change `version`; a CI check enforces this. Add build metadata to the version on `main`, for example `0.1526.0` becomes `0.1526.0+1`, then `0.1526.0+2`. A `-1` suffix would be a semver pre-release, which sorts below `0.1526.0`. A release number would collide with a later Bluebox release, which sets `version` to its own release number.
 
+Kiro needs no version change: **Check for updates** in Kiro reads the power from this repository again, so `version` in `plugin.json` stays `1.0.0`.
+
 ## Claude Code hooks
 
 The plugin's hooks live in [hooks/](hooks/): `bluebox-hook.sh` runs on macOS, Linux and Windows with Git Bash, and `bluebox-hook.ps1` runs on Windows without it. Keep the two in step. `hooks/nudges.yaml` copies the nudges from the Bluebox source, so to change one, please open an issue, as for a skill.

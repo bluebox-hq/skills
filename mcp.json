@@ -1,9 +1,9 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "bluebox": {
-      "type": "http",
-      "url": "https://app.bluebox.ai/v1/mcp",
-      "headers": { "X-Bluebox-Install": "kiro-power" }
+      "type": "streamable-http",
+      "url": "https://app.bluebox.ai/v1/mcp"
     }
   }
 }

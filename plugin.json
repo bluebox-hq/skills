@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bluebox",
+  "version": "1.0.0",
+  "description": "Bluebox is the observability agent for AI-native development. It gives your coding agent runtime context: how services behave in production, what a change could affect, and the root cause of past investigations. Features and fixes get built on evidence instead of guesses.",
+  "author": {
+    "name": "Bluebox",
+    "url": "https://bluebox.ai"
+  },
+  "homepage": "https://bluebox.ai",
+  "repository": "https://github.com/bluebox-hq/skills",
+  "license": "Apache-2.0",
+  "keywords": ["bluebox", "service health", "error rate", "p95 latency", "root cause", "check production before I ship", "production context", "who calls this service", "bluebox investigation"]
+}
