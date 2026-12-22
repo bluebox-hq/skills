@@ -2,10 +2,10 @@ name: Test plugin hooks
 
 on:
   pull_request:
-    paths: ["hooks/**", "tests/hooks/**", ".claude-plugin/**", "skills/**", ".github/workflows/test-hooks.yml"]
+    paths: ["hooks/**", "tests/hooks/**", ".claude-plugin/**", "skills/**", "CLAUDE.md", ".github/workflows/test-hooks.yml"]
   push:
     branches: [main]
-    paths: ["hooks/**", "tests/hooks/**", ".claude-plugin/**", "skills/**", ".github/workflows/test-hooks.yml"]
+    paths: ["hooks/**", "tests/hooks/**", ".claude-plugin/**", "skills/**", "CLAUDE.md", ".github/workflows/test-hooks.yml"]
   workflow_dispatch:
 
 permissions:
