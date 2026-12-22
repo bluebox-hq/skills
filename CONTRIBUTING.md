@@ -1,5 +1,9 @@
 # Contributing
 
+## This repository is public
+
+Everything here is public, including commits, pull requests, issues and comments. Please keep details from private Bluebox repositories and internal tools out of all of them. [AGENTS.md](AGENTS.md) lists what to leave out, and coding agents read it too.
+
 ## Skills are read-only
 
 The skills under `skills/` are maintained in the Bluebox source and copied to this repository on every Bluebox release. Each copy replaces `skills/` entirely, so **pull requests that change files under `skills/` are not accepted**: the change would be lost on the next release.
