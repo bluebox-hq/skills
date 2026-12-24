@@ -144,6 +144,14 @@ The power brings the skills with it. If you added them with `npx skills add blue
 
 If you imported `https://github.com/bluebox-hq/skills` without `/tree/main/kiro` before, you have the older power with the MCP server only. Remove it in the **Powers** panel and import the URL above.
 
+## Postman
+
+[postman/bluebox-mcp.postman_collection.json](postman/bluebox-mcp.postman_collection.json) has requests for the core tools of the Bluebox MCP server, the tools every account has, so you can try the server without a coding agent. Tools behind account features are not included. In Postman, select **Import** and choose the file, or paste its raw GitHub URL.
+
+To sign in with OAuth, first send **Setup → Register the Postman client** once. It saves the `client_id` that sign-in needs: without it, sign-in fails with "Cannot sign in: The app that sent you here is not registered or has been disabled." A registration that never gets a token is deleted after 30 days, so if sign-in shows that message later, send Register again. Then select **Get New Access Token** on the collection's **Authorization** tab and sign in to Bluebox. Then send the requests in **MCP**. Where a browser can't open, [create an access token](https://docs.bluebox.ai/mcp-server#create-an-access-token) and set it as `access_token` in a Postman environment, as the **current value** only. Postman syncs and exports initial values, so never put the token there. When `access_token` is set, every request sends it instead of the OAuth token.
+
+`ask` starts a Bluebox run that counts against your workspace's AI usage. The other tools only read.
+
 ## Update and remove
 
 ```bash
