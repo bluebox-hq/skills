@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "bluebox": {
+      "type": "http",
+      "url": "https://app.bluebox.ai/v1/mcp",
+      "http_headers": { "X-Bluebox-Install": "codex-plugin" }
+    }
+  }
+}

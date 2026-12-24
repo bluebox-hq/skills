@@ -115,7 +115,7 @@ ChatGPT and Codex share one plugin directory. Submit a ZIP at <https://platform.
 The ZIP holds only the Codex package: the manifest, the MCP config, the skills and the icons. Leave out the other clients' files.
 
 ```bash
-git archive --format=zip -o bluebox-openai.zip HEAD .codex-plugin .mcp.json skills assets LICENSE
+git archive --format=zip -o bluebox-openai.zip HEAD .codex-plugin skills assets LICENSE
 ```
 
 Run it from a clean checkout of the commit you want to submit.
@@ -136,7 +136,7 @@ The plugin files need no publish step. Each client reads them from this reposito
 | Client | Files | Listing |
 |---|---|---|
 | Claude Code | `.claude-plugin/`, `.mcp.json` | Self-hosted now (`claude plugin marketplace add bluebox-hq/skills`). Directory listing: submit the repository in the developer portal at <https://claude.ai/directory/manage>. New versions arrive by GitHub push webhook or a scheduled check, and the directory scans each one before it goes live. |
-| Codex and ChatGPT desktop | `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `.mcp.json`, `skills/` | Self-hosted now: `codex plugin marketplace add bluebox-hq/skills`. The ChatGPT desktop app (Work mode) shows the same marketplace as a source in its Plugins Directory. `codex plugin marketplace upgrade` reinstalls the plugin when this repository has new commits, so skill updates reach Codex users without a `version` bump. Bump `version` for each new OpenAI directory ZIP. |
+| Codex and ChatGPT desktop | `.codex-plugin/plugin.json`, `.codex-plugin/mcp.json`, `.agents/plugins/marketplace.json`, `skills/` | Self-hosted now: `codex plugin marketplace add bluebox-hq/skills`. The ChatGPT desktop app (Work mode) shows the same marketplace as a source in its Plugins Directory. `codex plugin marketplace upgrade` reinstalls the plugin when this repository has new commits, so skill updates reach Codex users without a `version` bump. Bump `version` for each new OpenAI directory ZIP. |
 | ChatGPT web and mobile | The submission ZIP (see [OpenAI plugin directory](#openai-plugin-directory-chatgpt-and-codex)) | Only listed plugins reach web and mobile: there is no install from GitHub. Until the listing, users can add just the MCP server as a custom MCP server at <https://chatgpt.com/plugins>. |
 | Grok Build | `.cursor-plugin/plugin.json` | Grok Build Marketplace: submit once at <https://cursor.com/marketplace/publish>. |
 | Devin | `.devin-plugin/plugin.json`, `skills/` | Install from this repository now (`devin plugins install bluebox-hq/skills`). Marketplace: open a pull request to [CognitionAI/devin-marketplace](https://github.com/CognitionAI/devin-marketplace) that adds `{"source": "url", "url": "https://github.com/bluebox-hq/skills.git", "sha": "<full commit sha>"}` to `optionalPlugins` in `.devin-plugin/plugin.json`, then run `python3 scripts/validate.py --fix` and `python3 scripts/validate.py --fetch`. The pin is a full commit SHA, so open a pull request that bumps it after each release. |
