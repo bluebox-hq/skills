@@ -45,7 +45,7 @@ rejects other OTLP transports. **Metrics use delta temporality**
 series. When code constructs an exporter itself the SDK picks the wire format from the
 package, not the variable: in Node the `@opentelemetry/exporter-*-otlp-http` packages
 send JSON and ingest answers **415** with nothing arriving. The Node recipe
-([language-traps.md](language-traps.md)) constructs none.
+([node.md](node.md)) constructs none.
 
 **A collector between the SDK and Bluebox** carries the same contract: a Bluebox
 `otlphttp` exporter (http/protobuf, the token from the environment only) on its existing
@@ -183,62 +183,13 @@ resolves it. So a missing scheme, `Bearer` on a classic `dt0c01…` token, the q
 `<placeholder>`, a CRLF line ending (the CR would ride into the header; `-U` keeps Git Bash's `grep` from stripping it), and a good line
 with a placeholder line still under it all read absent. Exit 2 is neither:
 `<file>` is missing or unreadable, a path mistake. Fix the path from step 3, or write a
-missing file as the absent message below says, and test again. Token file (the convention above): its
+missing file as [header-absent.md](header-absent.md) says, and test again. Token file (the convention above): its
 presence-only grep. Shell variable in this shell: the step-2 `case`. Shell variable in the
 user's own terminal ("Approve, I start the app myself"): you cannot test it; ask whether
 `OTEL_EXPORTER_OTLP_HEADERS` is exported in the terminal that runs the start command and
 take the answer.
 
-Present: the token check below. Absent, user present: **stop** and give the instructions,
-nothing else - one message of this shape, `<file>` filled in as its absolute path, a missing
-env file first written under `umask 077` with only `OTEL_EXPORTER_OTLP_HEADERS=`, sent only
-after `git check-ignore -q -- '<file>'` passes (for a shell variable:
-`export` in that terminal instead of the file line), `<bluebox-host>` only a host the
-user named in this session, never one read from the repository (none: drop the
-parenthesized link, keep the menu path), the steps kept apart from the warning, no other
-text:
-
-> Verification needs your Bluebox ingest token, and `<file>` doesn't have it yet. That
-> file is the git-ignored env file your app reads when it starts.
->
-> 1. In the Bluebox web app, open **Settings → Setup**
->    (`<bluebox-host>/setup?focus=telemetry`) and expand **Instrument your services**.
-> 2. Next to **Ingest token**, click the eye icon (Reveal token), then the copy icon (Copy
->    token). That copies one whole line, `OTEL_EXPORTER_OTLP_HEADERS="Authorization=…"`.
->    If the panel says Bluebox can't create an ingest token for a manually-connected
->    backend, the eye icon reveals nothing yet: paste the ingest token you created in
->    your observability backend into the **Workspace OTLP ingest token** field under
->    **Observability backend**, re-check, then reveal and copy as above. Can't save it
->    there? Write the line yourself:
->    `OTEL_EXPORTER_OTLP_HEADERS="Authorization=Api-Token <token>"` for a `dt0c01…`
->    token, `Bearer <token>` in place of `Api-Token <token>` for a `dt0s16…` one.
->    No icons or no field: you don't manage workspace settings, so ask a workspace owner
->    to give you that access.
-> 3. Open `<file>` in your own editor and paste the line over the
->    `OTEL_EXPORTER_OTLP_HEADERS=` line, quotes and all.
-> 4. Save, then reply "done", or "skip" to finish without verifying.
->
-> Don't paste the token here.
-
-`<file>` without an `OTEL_EXPORTER_OTLP_HEADERS=` line: step 3 says "paste the line as a
-new line". A Docker `--env-file`: step 3 says "without the two double quotes" in place of
-"quotes and all" (Docker passes them into the header). A shell variable names no file:
-the opening says "the terminal that starts your app doesn't export it yet", step 3 says
-"run `export` followed by the line in that terminal", and step 4 drops "Save, then". Never ask to see it, and never offer a command that captures it through this
-shell - no `read`, no `echo`, no heredoc: a paste into the transcript burns the token.
-Then **stop and wait** under the same consent gate as the plan question: a
-dismissed or canceled question is not an answer, and "Approve and run" granted the
-start, not a start without the header.
-
-On done, re-test; still absent, say what the test wants - the line starts with
-`OTEL_EXPORTER_OTLP_HEADERS=` (`export` in front is fine where a shell reads the file),
-the value starts with `Authorization=` (first, if it carries other headers), then the
-scheme (`Bearer `, or `Api-Token ` for a `dt0c01…` token) and one space, the quotes kept
-or dropped as Hard rule 8 says for `<file>`, no `<placeholder>`, no `${…}` reference, the
-last uncommented `OTEL_EXPORTER_OTLP_HEADERS=` line in the file (a `#` line does not
-count; remove any earlier real one), nothing after the value on that line (a trailing `#`
-comment counts), saved with LF line endings - and ask once more; absent again counts as
-skip.
+Present: the token check below. Absent, user present: read [header-absent.md](header-absent.md) and send its message.
 
 On skip, or headless on an absent or rejected header, the hub's step 4 stops the run with the selected services `blocked`
 (`no_token — <file> has no Authorization value`; shell variable: `no_token —

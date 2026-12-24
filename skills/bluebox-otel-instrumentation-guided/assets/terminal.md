@@ -68,6 +68,9 @@ questions. The first one's `question` field is this panel; the others keep one l
 
     {{the first question}}
 
+One service line per service, at most 4, then `+N more`. One `⚠︎` line per thing the developer
+must act on and per finding. The terminal may fold the block, never the question.
+
 ## instrument
 
 Start, as the first text after the one question is answered (with no question asked, right

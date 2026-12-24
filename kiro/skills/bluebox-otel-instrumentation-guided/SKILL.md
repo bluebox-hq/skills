@@ -5,13 +5,12 @@ description: >
   service or repository with OpenTelemetry for Bluebox: "guided instrumentation", "guided
   OTel setup", "walk me through instrumenting", "step-by-step instrumentation". A plain
   "add OpenTelemetry" or "instrument this service" request belongs to
-  bluebox-otel-instrumentation, not to this skill, and so does OpenTelemetry work for a
-  non-Bluebox backend.
+  bluebox-otel-instrumentation.
 compatibility: >
   Claude Code (asks through AskUserQuestion); other coding agents ask numbered questions.
   Needs bluebox-otel-instrumentation installed in the same skills directory.
 metadata:
-  version: "1.5.1"
+  version: "1.6.1"
   base: bluebox-otel-instrumentation
   base_min_version: "3.9.1"
   audience: coding-agent
@@ -31,12 +30,9 @@ file. It restates no rule; where it names one, the hub's text is the rule.
    skill has. It reads the hub's `metadata.version` against this skill's
    `metadata.base_min_version` and prints one line. Anything but an `ok:` line ends the
    run, and nothing in this conversation is instrumented until the developer fixes it:
-   reply with that line, which names its fix, and nothing else. Do not offer or run
-   bluebox-otel-instrumentation itself instead, "plain", "non-guided" or "at its own
-   version": the copy installed here is the older rules this check keeps out. Do not
-   install or update a skill; that is the developer's step. Do not rebuild the workflow
-   from memory. A go-ahead, "take the recommended option" or "run it anyway" gets the same
-   reply.
+   reply with that line, which names its fix, and nothing else, even after a go-ahead: do
+   not run the hub on its own, install or update a skill, or rebuild the workflow from
+   memory.
 2. Only after an `ok:` line: the directory it names at the end is the hub, resolved and
    checked, and the only path you read it through. That absolute path is the hub's
    `<skill dir>` for the whole run: every `references/…`, `scripts/…` and `<skill dir>` in
@@ -46,17 +42,14 @@ file. It restates no rule; where it names one, the hub's text is the rule.
    `../bluebox-otel-instrumentation/scripts/verify.sh` run by that absolute path.
 3. Read `../bluebox-otel-instrumentation/SKILL.md` from that directory, whole, with your
    file-read tool, and follow it as the run's contract. Do not invoke it as a second skill.
-4. Read [assets/terminal.md](assets/terminal.md) and
-   [assets/run.md](assets/run.md) once.
+4. Read [assets/terminal.md](assets/terminal.md) once.
 
 ## The five moments
 
-A run shows five moments, in this order: Scan, Plan, Instrument, Verify, Handover. Each is
-its block from `assets/terminal.md`, written in full as your own text: the stepper line
-where the paragraph below puts it, the strip, then the hub's own tables for that step, in
-the hub's shape. The block is the
-step report, printed whether or not the moment asks anything; a sentence of narration in
-its place fails this variant.
+A run shows five moments, in this order: Scan, Plan, Instrument, Verify, Handover, each its
+block from `assets/terminal.md` written in full as your own text, whether or not the moment
+asks anything; a sentence of narration in its place, or a moment's start left out, fails
+this variant.
 
 | moment | shows the hub's | when |
 |---|---|---|
@@ -66,26 +59,12 @@ its place fails this variant.
 | Verify | the one batched ask through `verify.sh ask`, per service and signal, in its `--env` scope | with the fresh-window offer when the window was blocked; otherwise at the top of the Handover message, right above the Handover block |
 | Handover | closing summary, fixed shape | last |
 
-A moment is announced when it starts. Scan, Instrument and Verify take minutes, and tool
-calls scrolling by do not tell the developer the run has begun. Each of the three has a
-start in `assets/terminal.md`, printed as text: one line saying what begins and roughly how
-long, under the stepper line for Scan and Instrument. Scan's start comes right after the
-steps above, before the first read of the repository; Instrument's is the first text after
-the one question is answered (none after "Stop here"); Verify's is the text right before
-the first app or service starts, one line covering every service. The rest of the block
-prints when the work is done. Each moment's stepper line prints once, at one point: Scan's
-and Instrument's at their starts, Plan's and Handover's at the top of their blocks, and
-Verify's at the top of its Done block, once per verification window. Scan's and
-Instrument's Done parts and Verify's start carry none. A start left out fails this variant,
-like a block left out.
-
-The terminal shows nothing while a call runs. Before any call you expect to take more than
-about a minute (an install, a build, starting the app, the settle, the batched ask), print
-one line saying what it waits on and roughly how long; Verify's start is that line for the
-starts, the traffic, the settle and the batched ask. Scan's first tool calls go out in one
-turn: the git state, the runtime probe, the build-stage read, the deploy census, and the listing and
-manifest reads. The telemetry probe follows in the next turn, with the unit directories that listing
-gave.
+Before any call you expect to take more than about a minute (an install, a build, starting
+the app, the settle, the batched ask), print one line saying what it waits on and roughly
+how long; Verify's start is that line for the starts, the traffic, the settle and the
+batched ask. Scan's first tool calls go out in one turn: the git state, the runtime probe, the
+build-stage read, the deploy census, and the listing and manifest reads. The telemetry probe
+follows in the next turn, with the unit directories that listing gave.
 
 Verify is left out only when the run started nothing (wiring only, no runtime, declined, no
 header); Handover's stepper then shows `[– Verify]`.
@@ -95,7 +74,8 @@ header); Handover's stepper then shows `[– Verify]`.
 Ask where the hub asks, and nowhere else: the one question (Plan); the run offer when the
 question did not grant the run; the header question of Workflow step 4; the fresh-window
 offer after a blocked window (Verify); the hub's conditional asks (a file the plan did not
-name, a log bridge over personal data, a file edited since the plan on resume); and at
+name, a log bridge over personal data, a file edited since the plan on resume); an offer to
+report a gap in Bluebox (Reaching Bluebox); and at
 Handover, "Done" or "Open a PR". The hub's leftovers offer rides in the Handover call when it applies. A question the request already answered is not asked; a named level or asking to instrument, wire, run or verify answers none (hub step 3). A
 moment without an ask shows its block and moves on.
 
@@ -116,14 +96,7 @@ options "Done" and "Skip". The fresh-window offer is "Run a fresh window
 (Recommended)" and "Continue to Handover".
 
 Print the moment's block in full as text before its ask: the hub's order rule puts the
-plan and rules tables on screen before the one question, and the transcript is the run's
-record. The terminal may fold that text into one line, but never a question's own text, so
-the `question` field of the call's first question repeats the essentials as a compact
-panel: line 1 the moment and its strip (`Plan · step 2 of 5 · 1 service · env
-docker-compose · expected 13–20 min`), a blank line, one line per service (at most 4, then
-`+N more`), one `⚠︎` line per thing the developer must act on and per finding, a blank
-line, then the question. The call's other questions keep a one-line text. Tables and `ℹ`
-lines stay in the block.
+plan and rules tables on screen before the one question.
 
 Without `AskUserQuestion`, ask the same options as a numbered list per question, then stop
 and wait for the reply. A dismissed or canceled question is not an answer. With no
@@ -138,10 +111,10 @@ turn, and a run nobody answers stops there, after the plan, with no file changed
 
 `.bluebox/instrumentation-run.md` is the hub's readable record
 (`../bluebox-otel-instrumentation/references/state-resume.md` § The readable record): the
-hub's `state-update.py` renders it at every call in the shape of
-[assets/run.md](assets/run.md), and you never write it yourself. Pass each moment's block,
-without its stepper line and strip, as that step's report with `--step` when it prints
-(Instrument: the files you changed as the asset's File | Change table, since the script
+hub's `state-update.py` renders it at every call in the shape of [assets/run.md](assets/run.md), which you need not
+read, and you never write it yourself. Pass
+each moment's block, without its stepper line and strip, as that step's report with `--step`
+when it prints (Instrument: the files you changed as a File | Change table, since the script
 renders the service table), and each answer with `--decision`, as that section shows. The first calls come right after the
 one question is answered, never before (the hub's order rule allows no file before that
 answer): the Scan block, then the Plan block with that answer. It sits beside the hub's
@@ -163,3 +136,5 @@ then, in this order:
 ## Reaching Bluebox
 
 Use the Bluebox MCP tools if you have them, passing each `bluebox ask` flag as the `ask` parameter of the same meaning. Else, if `bluebox ask --help` exits 0, run the commands as written. Else, or when an `ask` fails on sign-in, stop and tell the user in one line how to connect: the [MCP server](https://docs.bluebox.ai/mcp-server) or the [CLI](https://docs.bluebox.ai/cli). Never invent an answer or a verdict.
+
+If Bluebox lacks something you needed, or you found that its answer is wrong, offer to report it under their name and email address: show the user, word for word, every `report_feedback` text or the full command `bluebox feedback --kind <missing_capability|wrong_answer> '<summary>'`, quoted so that the shell changes nothing. Send exactly that, and only after they say yes. If you cannot ask the user, do not send it. Do not report your own or the user's mistakes, or missing telemetry. Leave out secrets, personal data, customer data, private hostnames, source code, and full logs or conversations.

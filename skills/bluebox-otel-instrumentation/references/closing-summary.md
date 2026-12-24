@@ -97,31 +97,32 @@ that reached your own output that should not have. Name it ("the
 ingest token was printed by `<compose> config`; rotate it on the Bluebox Setup page,
 `<bluebox-host>/setup`"), never the value or a fragment.
 
+If Bluebox lacked something or erred, offer a report:
+`report_feedback` or `bluebox feedback`, sent only after a yes (`bluebox-overview`).
+
 ## Handover
 
 Once the three blocks have printed, record them as `--step handover`
 ([state-resume.md](state-resume.md)); the record's Handover section is that text. Then ask
 the run's last question, one question-tool call where there is one
 (`AskUserQuestion` in Claude Code): "Done (Recommended)" or "Open a PR". Never ask it as
-a plain-text line: a scripted or headless run cannot tell it from the run's end, and
-answers it. With no question tool, a headless run
+a plain-text line. With no question tool, a headless run
 (the request says it is unattended, hub step 3), or a dismissed question, the answer is Done. Record it as
 `--decision handover '<question>' '<answer>' developer` (`default` headless).
 
 When `line` counts leftovers, the call adds a question (`line`): "Keep (Recommended)" or "Remove". On "Remove" only, run
 `python3 <skill dir>/scripts/build-leftovers.py remove --since .bluebox/build-snapshot.json --ids <the report's ids, comma-separated>`
 and print its line verbatim; otherwise remove nothing.
-Record it as a second `--decision handover` in the same call.
+Record it as a second `--decision handover` in that call.
 
 - **Done**: the changes stay uncommitted and the record stays in `.bluebox/`. No issue,
   branch, commit or PR is created, whatever the repository's own rules ask of a change.
 - **Open a PR**: create the branch now (the run wired on the one checked out), copy the
   record to `docs/otel-instrumentation.md` (state-resume.md), commit it with the code, and open the PR with its Handover section as the body. The
-  repository's own rules about issues and PRs (an issue first, a PR template, a review
-  gate) apply from this answer on, never before it.
+  repository's own rules about issues and PRs apply from this answer on, never before it.
 
 Close with one line naming the readable record, `.bluebox/instrumentation-run.md`
 (git-ignored), and `docs/otel-instrumentation.md` when
 the developer chose "open a PR"; a run that kept no records says so.
 
-For deeper query patterns load the `bluebox-production-query` skill.
+For deeper queries load the `bluebox-production-query` skill.

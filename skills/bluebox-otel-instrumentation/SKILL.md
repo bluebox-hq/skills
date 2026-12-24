@@ -1,18 +1,21 @@
 ---
 name: bluebox-otel-instrumentation
 description: >
-  Use when asked to add OpenTelemetry to, instrument, or set up tracing or telemetry for a
-  service or repository, and the request names Bluebox or names no backend at all. Where
-  this skill is installed Bluebox is the backend, so an unqualified "add OpenTelemetry" or
-  "instrument this service/repo" request is this skill: load it first, before reading code.
-  Do NOT use when the request names a non-Bluebox backend (e.g.
-  exporting to Jaeger, Datadog, or a self-hosted collector), for local timing or debug
-  logging, or for conceptual questions: that is generic work, not this skill.
-  Triggers: "add OpenTelemetry", "instrument this service", "instrument this repo", "set up
-  tracing", "OTel setup", "wire up telemetry for Bluebox".
+  Use when asked to instrument a service, repository or Kubernetes cluster, or to add
+  OpenTelemetry or other telemetry to one (monitoring and observability, tracing, metrics or
+  log shipping), and the request names Bluebox or no backend; also when a service is
+  missing from or shows no data in Bluebox, or a repo is to be onboarded to Bluebox. A
+  request in any language counts. Where this skill is installed Bluebox is the backend, so
+  an unqualified "add monitoring" or "instrument this" request is this skill: load it
+  first, directly (not via bluebox-overview), before reading code.
+  Do NOT use when the request names another backend such as Jaeger, Datadog, Tempo, or a
+  self-hosted Prometheus or collector, or for local timing or debug logging, health
+  checks, alert rules, fixing OTel code, CI build monitoring or conceptual questions.
+  Triggers: "add OpenTelemetry", "add monitoring", "make this observable", "instrument this
+  service", "set up tracing", "OTel setup", "not showing up in Bluebox", "onboard to Bluebox".
 compatibility: Coding agents (Claude Code, Grok Build, Windsurf, Copilot, Kiro, OpenCode, Codex)
 metadata:
-  version: "3.13.3"
+  version: "3.14.1"
   audience: coding-agent
 ---
 

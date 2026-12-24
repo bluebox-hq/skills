@@ -13,20 +13,7 @@ will do - start the stack, send one request to each instrumented service (throug
 reverse proxy where there is one), settle, verify once - and ask
 before starting anything.
 
-If the user declines, or no user is present and you cannot start the stack, stop there:
-those services are `blocked`, their detail opening with `not_started —` when the developer
-declined or starts it, else with the one reason-set token that stopped you (`no_token`, `no_endpoint`, …),
-followed by the runnable command, secrets replaced by placeholders (`--env-file <file>`, `$DT_TOKEN`),
-and next steps repeats it. For `not_started`, it adds the `verify.sh ask` line below,
-filled in under its quoting rule, and offers that run minus the start once the developer says the app is up. Do not verify an app that is not running.
-
-A containerized stack on a host whose probe found no usable runtime has no run and no
-verification: skip this section without looking for a runtime
-(Hard rule 12). Those services are `blocked` (`no_runtime — no docker, podman or nerdctl
-daemon reachable; start or install one, then the plan's start command`), and Next steps carries
-that start command plus the verification command. `build_failed` is for a build that ran.
-Services the reachability line closed `registry_unreachable` or `endpoint_unreachable`
-(Workflow step 1) skip this section the same way, whatever the question granted.
+Not started: read [run-not-started.md](run-not-started.md).
 
 ## Start and stop
 
@@ -164,26 +151,13 @@ never `reporting`.
 A `metrics: none` service is not asked for metrics: none is no `verify_absent`.
 
 Spans present but "metrics absent" is usually a verifier miss when the log showed no metrics export failure; where nothing registers a metrics reader it is `signal_unwired`, not a miss. The one allowed
-follow-up ask names the expected keys for the missing services;
+follow-up ask names the expected keys for the missing services (read [metric-keys.md](metric-keys.md));
 what is still missing is `blocked` (`verify_absent —` with the evidence you have); do not
 loop. Derived `dt.*` keys
 never fill that gap: at level 2 or 3, a service with spans and only derived keys after the
 follow-up is `blocked` (`verify_absent — only derived dt.service.* keys`), never
 `reporting`. A `vcs.*` mismatch
 is a warning when the signal arrived.
-
-## Metric keys per runtime
-
-At level 2 or 3, "metrics arriving" means the keys the runtime's HTTP instrumentation emits,
-the older or stable semconv name:
-- Node (`@opentelemetry/instrumentation-http`): `http.server.duration`, `http.client.duration`
-  (`http.server.request.duration`, `http.client.request.duration` with
-  `OTEL_SEMCONV_STABILITY_OPT_IN=http`)
-- Java agent 2.x: `http.server.request.duration`, `http.client.request.duration`
-- .NET auto-instrumentation: `http.server.request.duration`, `http.client.request.duration`
-- Go `otelhttp`: `http.server.request.duration` (`http.server.duration` on older contrib lines)
-- Python `opentelemetry-instrument`: `http.server.duration`, `http.client.duration`
-  (`http.server.request.duration`, `http.client.request.duration` with the same opt-in)
 
 ## Before finishing
 

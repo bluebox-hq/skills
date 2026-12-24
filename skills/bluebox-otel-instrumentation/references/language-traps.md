@@ -1,7 +1,8 @@
 # Language traps and recipes
 
 Per-runtime knowledge: the first two sections bind the plan table, the rest wiring and
-Workflow step 5.
+Workflow step 5. A Node service in scope: read
+[node.md](node.md) before its plan row.
 
 ## Zero-code first, and never twice (Hard rule 3)
 
@@ -43,33 +44,6 @@ do not also attach `OpenTelemetryTransportV3` by hand; Go `otelhttp` (contrib v0
 re-applies its span-name formatter after the handler returns, so give the route at wrap
 time with `otelhttp.WithSpanNameFormatter` (or `otelhttp.WithRouteTag` per route) and set
 `http.route` there, never inside the handler.
-
-## Node recipe
-
-`@opentelemetry/sdk-node` + `@opentelemetry/auto-instrumentations-node`, loaded with
-`node --require ./otel.js`, versions resolved under Hard rule 9. Five things the zero-code
-path leaves to you:
-
-- **Construct no exporter, metric reader or log processor.** `new NodeSDK({ resource,
-  instrumentations })` builds them from `OTEL_TRACES_EXPORTER=otlp`,
-  `OTEL_METRICS_EXPORTER=otlp` and `OTEL_LOGS_EXPORTER=otlp` in the deployment entry.
-  Constructor shapes drift: `sdk-logs` 0.222's
-  `BatchLogRecordProcessor` takes `{ exporter }`.
-- **Runtime metrics are off** (Hard rule 13): `OTEL_NODE_DISABLED_INSTRUMENTATIONS=runtime-node`
-  in the deployment entry. An `enabled: true` for it already in the repo is the user asking:
-  keep it, set no variable, note it in the rule 13 plan row.
-- **An existing bootstrap that constructs exporters** keeps the `-proto` packages
-  (`@opentelemetry/exporter-trace-otlp-proto`, `@opentelemetry/exporter-metrics-otlp-proto`,
-  `@opentelemetry/exporter-logs-otlp-proto`); the `-otlp-http` siblings send JSON, ingest
-  answers 415 (Hard rule 7), and Hard rule 9's guard fails the service.
-- **`@opentelemetry/instrumentation-console` is not in `auto-instrumentations-node`** and
-  lives on its own version line (0.4.x) with its own `npm view`
-  lookup: a pin copied from a sibling (`^0.53.0`) fails `npm install`. Level 3 with `console.*` logging needs
-  it; a winston or pino logger takes that logger's bridge instead (Hard rule 4).
-- **Nest's built-in `Logger` writes through `process.stdout`**, not `console.*`, so
-  `instrumentation-console` gets none of it. At level 3 bridge the winston or pino logger
-  the app hands Nest (`app.useLogger()`, or the `logger` option of `NestFactory.create`);
-  with only the built-in one, the service stays at level 2 and the plan says so (Hard rule 4).
 
 ## Read-only source (Inventory)
 

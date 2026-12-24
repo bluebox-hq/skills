@@ -2,7 +2,7 @@
 name: bluebox-production-query
 description: 'Use BEFORE designing, planning, or implementing any change to a live, Bluebox-visible service, and in plan mode before presenting a plan (before ExitPlanMode) that touches one, and to find out why a live service is slow or failing in production. Provides production context via `bluebox ask`. Do not use it for conceptual questions about Bluebox itself (what an Investigation is, how the Bluebox CLI or its ask command works, what Bluebox does); `bluebox-overview` covers those. Triggers: "what does production look like", "current error rate", "p95/p99 latency", "is slow in production", "where does the time go", "who calls this service", "can it handle the load", "production baseline", "is there an active problem", "SLOs at risk", "stack trace", "this error in production", "500s", "users are reporting", "is this safe to merge", "review this change", "plan this change", "in plan mode", "assess this plan against monitoring", "ship today", "before we deploy", "before we roll out".'
 metadata:
-  version: "0.11.3"
+  version: "0.11.4"
   former-names: "production-query"
 ---
 
@@ -11,6 +11,8 @@ metadata:
 ## Reaching Bluebox
 
 Use the Bluebox MCP tools if you have them, passing each `bluebox ask` flag as the `ask` parameter of the same meaning. Else, if `bluebox ask --help` exits 0, run the commands as written. Else, or when an `ask` fails on sign-in, stop and tell the user in one line how to connect: the [MCP server](https://docs.bluebox.ai/mcp-server) or the [CLI](https://docs.bluebox.ai/cli). Never invent an answer or a verdict.
+
+If Bluebox lacks something you needed, or you found that its answer is wrong, offer to report it under their name and email address: show the user, word for word, every `report_feedback` text or the full command `bluebox feedback --kind <missing_capability|wrong_answer> '<summary>'`, quoted so that the shell changes nothing. Send exactly that, and only after they say yes. If you cannot ask the user, do not send it. Do not report your own or the user's mistakes, or missing telemetry. Leave out secrets, personal data, customer data, private hostnames, source code, and full logs or conversations.
 
 ## Links
 
@@ -79,8 +81,8 @@ builds print a stderr warning for flag-like tokens).
   blocker**, read stderr, resolve, retry. Never fabricate an answer.
 - Exit `0` **with a `## Cannot complete` section** is a non-answer: the agent lacked context.
   Refine the question or add `--service`/`--env`; don't treat it as evidence.
-- Default answer shape: a 1–2 sentence summary, `## Evidence` and `## Recommended action`.
-  A requested format wins: "a risk table", "one sentence" or JSON.
+- Default answer: a short summary, `## Evidence` and `## Recommended action`.
+  A requested format wins.
 
 ## Safety
 
@@ -96,8 +98,7 @@ builds print a stderr warning for flag-like tokens).
   there. An answer whose method notes admit the value was parsed from message text fails
   this rule. A field **absent on one side** ("not set on successes") leaves the comparison
   **undetermined**: absence is not depletion, so discriminate another way.
-- **Small samples.** Report **counts beside percentages**: "2 of 3 charges failed" is not
-  "100% down". A correlation is an observation, not a mechanism: run the complement check
+- **Small samples.** Report **counts beside percentages**, such as "2 of 3 charges failed". A correlation is an observation, not a mechanism: run the complement check
   (**Bugfix path**) before you promote one.
 
 ## Time windows
@@ -110,7 +111,7 @@ Pick the window deliberately, and say which one you used.
   ago*, which excludes the freshest incident.
 - Before and after a deploy or incident: a window **anchored at the event**, not relative.
 - Take date **and time** from `date -u` (PowerShell: `Get-Date -AsUTC`), **never from
-  memory**: a model's "today" lags.
+  memory**.
 - Anchor with a full ISO-8601 UTC timestamp (`2026-06-09T23:58:00Z`). A bare clock time like
   "00:01" resolves to the wrong *day* near midnight.
 - Telemetry **lags ingest by minutes**. Gate **≥5 minutes after an event**, or end the window
@@ -122,8 +123,8 @@ Pick the window deliberately, and say which one you used.
 ## Find the service name first
 
 `--service` is the OTel `service.name` resource attribute, set in the app's SDK resource
-config or deploy env (`OTEL_SERVICE_NAME`, `OTEL_RESOURCE_ATTRIBUTES=service.name=…`, a
-collector resource processor, or k8s/Helm config). If Bluebox instrumented the project, its
+config or deploy env (`OTEL_SERVICE_NAME`, `OTEL_RESOURCE_ATTRIBUTES=service.name=…`, collector
+or k8s/Helm config). If Bluebox instrumented the project, its
 generated OTel config carries an `OTEL_SERVICE_NAME=` line, which may be **blank until filled
 in**. Grep before you guess. **Never pass a guessed name to `--service`**: a wrong name
 returns empty or misleading data.
@@ -132,9 +133,8 @@ returns empty or misleading data.
 grep -rsoE '(OTEL_SERVICE_NAME|service\.name)(("?=|"?:[[:space:]]*|[[:space:]]+)("[A-Za-z0-9._/ -]+"|[A-Za-z0-9._/-]+))?' --include='.env*' --include='docker-compose*' --include='Dockerfile*' --include='*.y*ml' --exclude-dir=node_modules --exclude-dir=vendor --exclude-dir=.git .
 ```
 
-It prints only each key and the value beside it, never the whole line, which can carry a
-token. A key printed alone has its value on another line, in a variable, or blank: ask the
-user for the name rather than read that file, which can carry a token too.
+It prints only the key and its value, because the rest of the line can carry a token. If a key
+has no value beside it, ask the user for the name. Do not read that file: it can carry a token.
 
 Still unsure? Ask production:
 `bluebox ask --env <e> "which services report telemetry here? any matching <repo name>?"`.
@@ -308,12 +308,12 @@ its fail-closed rules and CI provisioning: [references/scripted-use.md](referenc
 Query production **through Bluebox**. Don't bypass it with `dtctl` or the Dynatrace UI:
 `bluebox ask` is the supported path and keeps the evidence trail visible to Bluebox. This
 holds **even when `bluebox ask` fails or returns `Cannot complete`**: fix the ask or report the
-gap, never fall back to `dtctl`, the DT UI or your own assumptions.
+gap, never fall back to `dtctl` or your own assumptions.
 
 This skill is the front door for `bluebox ask` evidence around a change you're making. Route
 other jobs through Bluebox; `bluebox-overview` shows the phrasing:
 
-- Incident root cause (not a change you're planning): have Bluebox investigate.
+- Incident root cause: have Bluebox investigate.
 - A ticket with a Bluebox investigation's `<!-- bluebox-task-id: <uuid> -->` marker: pull its
   findings with the `bluebox-investigation-context` skill (`bluebox ask --task-id`) instead of
   re-investigating.
@@ -322,11 +322,5 @@ other jobs through Bluebox; `bluebox-overview` shows the phrasing:
   covers only deploys baselined in this conversation.
 - No telemetry yet: instrument it first (the `bluebox-otel-instrumentation` skill). If
   Bluebox can't see the service or its environment, say so and ask the user. Don't guess.
-
-## Prerequisites
-
-- A path from **Reaching Bluebox**: the Bluebox MCP server, or the CLI with
-  `bluebox auth login` done or `BLUEBOX_TOKEN` set.
-- Bluebox connected to a Dynatrace environment that receives the service's telemetry.
-- With neither path, don't install the CLI yourself. If the user just installed it and your
+- Don't install the CLI yourself. If the user just installed it and your
   shell can't find it, ask them to open a new shell or tell you where it is.
